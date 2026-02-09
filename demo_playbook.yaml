@@ -1,0 +1,12 @@
+---
+- hosts: Routers
+  gather_facts: no
+  tasks:
+    - name: show version on remote devices
+      ios_command:
+        commands:
+          - show version
+      register: output
+
+    - debug:
+        var: output
